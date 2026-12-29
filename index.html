@@ -5,7 +5,8 @@ h1{font-size:28px;margin:0 0 4px}.sub{color:#6e6e73;margin-bottom:16px}
 input{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid #d2d2d7;font-size:16px;margin-bottom:14px}
 .aula{display:block;background:#fff;border-radius:16px;padding:16px;margin:10px 0;text-decoration:none;color:#1d1d1f;box-shadow:0 3px 10px #0001}
 .aula b{color:#0071e3}.aula span{display:block;font-size:18px;margin:4px 0}.aula small{color:#6e6e73}
-#detalhe{display:none;background:#fff;border-radius:18px;padding:28px;text-align:center;box-shadow:0 4px 14px #0001}</style></head>
+#detalhe{display:none;background:#fff;border-radius:18px;padding:28px;text-align:center;box-shadow:0 4px 14px #0001}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input{-webkit-user-select:text;user-select:text}.direitos{margin:24px 4px 8px;color:#6e6e73;font-size:13px;text-align:center;line-height:1.5}</style></head>
 <body>
 <div id="lista"><h1>💙❤️💚💛 TEA+ PREMIUM 2.0</h1>
 <div class="sub">Portal das 146 videoaulas (128 + 18 novas de frases) · Cada QR Code do caderno abre a aula correspondente aqui.<br>Cada traço, uma conquista. Cada conquista, um novo caminho!</div>
@@ -25,4 +26,10 @@ if(aula && TITULOS[aula]){
 document.querySelectorAll('.aula').forEach(el=>{el.addEventListener('click',e=>{const m=el.getAttribute('href').match(/aula=(\d+)/);if(m&&LINKS[m[1]]){e.preventDefault();location.href=LINKS[m[1]];}});});
 function filtrar(){const q=document.getElementById('busca').value.toLowerCase();
 document.querySelectorAll('.aula').forEach(el=>el.style.display=el.textContent.toLowerCase().includes(q)?'block':'none');}
+</script>
+<footer class="direitos">© Gladson Carneiro Mota — TEA+ PREMIUM 2.0. Material protegido por direitos autorais.<br>Proibida a cópia, gravação, redistribuição ou revenda sem autorização.</footer>
+<script>
+// Proteção anti-cópia (dificulta cópia comum; não substitui login individual)
+['contextmenu','copy','cut','dragstart','selectstart'].forEach(function(ev){document.addEventListener(ev,function(e){if(e.target&&e.target.id==='busca')return;e.preventDefault();});});
+document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();if(e.key==='F12'||((e.ctrlKey||e.metaKey)&&['c','u','s','p'].includes(k))){if(e.target&&e.target.id==='busca'&&k==='c')return;e.preventDefault();}});
 </script></body></html>
